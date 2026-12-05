@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlagaZero | Gestión Empresarial &amp; Inocuidad 360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PANTALLA DE INICIO DE SESIÓN -->
+  <section id="loginView" class="login-screen">
+    <div class="login-wrapper">
+      <div class="login-brand-panel">
+        <div class="brand-badge">ARQUITECTURA DUAL B2B · PERÚ</div>
+        <div class="logo-lockup">
+          <div class="logo-mark">PZ</div>
+          <div>
+            <h1>PLAGA<span>ZERO</span></h1>
+            <p>Gestión Empresarial &amp; Control Integrado de Plagas</p>
+          </div>
+        </div>
+        <p class="brand-desc">
+          Sistema integral de reservas, órdenes de servicio, cotizaciones, fichas técnicas MIP, certificados e indicadores financieros diseñado para operaciones sanitarias y agroindustriales.
+        </p>
+        <div class="brand-dual-card">
+          <div class="dual-item">
+            <span class="dot dot-pz"></span>
+            <div>
+              <strong>PlagaZero</strong>
+              <small>Operación MIP, Desinsectación, Desratización &amp; HORECA</small>
+            </div>
+          </div>
+          <div class="dual-item">
+            <span class="dot dot-i360"></span>
+            <div>
+              <strong>Inocuidad 360</strong>
+              <small>Consultoría Agroindustrial, BPM, Auditorías &amp; Capacitación</small>
+            </div>
+          </div>
+        </div>
+        <div class="brand-footer-info">
+          <span>Cobertura: Norte del Perú (Chiclayo – Lambayeque)</span>
+          <span>Contacto Comercial: <strong>944 376 566</strong></span>
+        </div>
+      </div>
+
+      <div class="login-form-panel">
+        <h2>Iniciar Sesión</h2>
+        <p class="muted">Ingresa con tu usuario y contraseña asignados. Cada perfil tiene acceso exclusivo a su rol y a su sección <strong>Mi Perfil</strong>.</p>
+
+        <form id="loginForm" class="form-stack">
+          <div class="form-group">
+            <label for="loginEmail">Correo electrónico *</label>
+            <input type="email" id="loginEmail" required placeholder="ejemplo@plagazero.pe" />
+          </div>
+          <div class="form-group">
+            <label for="loginPass">Contraseña *</label>
+            <input type="password" id="loginPass" required placeholder="••••••••" />
+          </div>
+          <div id="loginError" class="alert-box alert-danger hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block">Ingresar al Sistema</button>
+        </form>
+
+        <div class="demo-accounts-box">
+          <div class="demo-header">
+            <span>Acceso rápido de demostración (clic para autocompletar):</span>
+          </div>
+          <div id="demoUsersList" class="demo-users-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- MENÚ LATERAL -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-logo">
+          <div class="logo-mark sm">PZ</div>
+          <div>
+            <strong>PLAGAZERO</strong>
+            <small>Gestión Empresarial</small>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" title="Cerrar menú">✕</button>
+      </div>
+
+      <div class="user-mini-card">
+        <div id="sidebarAvatar" class="avatar-circle">AD</div>
+        <div class="user-mini-info">
+          <strong id="sidebarUserName">Usuario</strong>
+          <span id="sidebarUserRole" class="role-pill">Rol</span>
+        </div>
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-bottom">
+        <button id="btnSidebarLogout" class="btn btn-outline-light btn-block">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" title="Abrir menú">☰</button>
+          <button id="btnGlobalBack" class="btn btn-back" title="Volver a la vista anterior">← Regresar</button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Panel de Control</h1>
+            <p id="pageSubtitle" class="page-subtitle">Resumen general de operaciones y finanzas</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="demoModeBadge" class="badge badge-info">Datos Demo + Reales Activos</span>
+          <button id="btnNotif" class="btn btn-secondary" title="Ver alertas del sistema">
+            🔔 Alertas <span id="notifCount" class="pill-count">0</span>
+          </button>
+          <button id="btnTopProfile" class="btn btn-light">Mi Perfil</button>
+          <button id="btnTopLogout" class="btn btn-danger-outline">Salir</button>
+        </div>
+      </header>
+
+      <!-- PANEL DE ALERTAS DESPLEGABLE -->
+      <div id="notifDrawer" class="notif-drawer hidden">
+        <div class="notif-header">
+          <strong>Centro de Alertas y Recordatorios</strong>
+          <button id="closeNotifBtn" class="icon-btn">✕</button>
+        </div>
+        <div id="notifList" class="notif-body"></div>
+      </div>
+
+      <!-- CONTENEDOR DINÁMICO DE VISTAS -->
+      <main id="mainContent" class="content-container"></main>
+    </div>
+  </div>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detalle</h3>
+        <button id="modalCloseBtn" class="icon-btn">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
